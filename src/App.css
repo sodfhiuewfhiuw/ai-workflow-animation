@@ -1410,6 +1410,16 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.breakdown-contact .contact-cta {
+  display: block;
+  padding: 0 0 16px;
+  border-top: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(0.9rem, 0.95vw, 1rem);
+  font-weight: 620;
+  line-height: 1.72;
+}
+
 .breakdown-contact b {
   color: var(--gold);
   font: 900 0.72rem/1 var(--mono);
