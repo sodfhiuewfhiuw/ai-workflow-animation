@@ -23,7 +23,7 @@ const operationalSystems = featuredProjects.slice(3);
   <div class="project-grid">{operationalSystems.map((project) => <ProjectCard project={project} compact />)}</div>
 </section>
 <section id="method" class="method-section section-wrap">
-  <div class="section-title inverse" data-reveal><p class="eyebrow">HOW I WORK / 03</p><h2>我負責的不是「叫 AI 做」，<br />而是讓成果能被驗收。</h2></div>
+  <div class="section-title inverse" data-reveal><h2>我負責的不是「叫 AI 做」，<br />而是讓成果能被驗收。</h2></div>
   <ol class="method-grid"><li data-reveal><span>01</span><strong>定義問題</strong><p>先說清楚使用者、入口、狀態、例外與完成條件。</p></li><li data-reveal><span>02</span><strong>編碼知識</strong><p>把人腦判斷整理成規則、profiles、SOP 與 Skill。</p></li><li data-reveal><span>03</span><strong>安排實作</strong><p>以 Hermes 做 PM／QA，Agent 負責執行，必要時獨立複審。</p></li><li data-reveal><span>04</span><strong>設人工 Gate</strong><p>寄信、發布、通知等外部副作用，沒有授權就停止。</p></li><li data-reveal><span>05</span><strong>回讀驗證</strong><p>用 API、SQLite、公開 URL、測試或 Manifest 核對結果。</p></li><li data-reveal><span>06</span><strong>留下邊界</strong><p>Mock、Candidate、失敗與第三方貢獻都明確標示。</p></li></ol>
 </section>
 <section class="section-wrap evidence-section"><div class="evidence-board" data-reveal><div><p class="eyebrow">SYSTEMS LAB / 04</p><h2>{labProjects[0].title}</h2><p>{labProjects[0].summary}</p><a class="text-link light" href={`${base}work/${labProjects[0].slug}/`}>查看 Candidate 與尚缺證據 ↗</a></div><div class="lab-status"><span>CANDIDATE</span><strong>不把開發中<br />寫成已落地</strong><small>完整閉環完成前，不進首頁成功案例。</small></div></div></section>
