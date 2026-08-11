@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { featuredProjects, labProjects } from '../data/projects';
+const base = import.meta.env.BASE_URL;
+const shortVideoSystems = featuredProjects.slice(0, 3);
+const operationalSystems = featuredProjects.slice(3);
+---
+<BaseLayout>
+<section class="hero-section">
+  <div class="hero-grid">
+    <div class="hero-copy" data-reveal><p class="eyebrow">AI 應用與流程整合 · 台中</p><h1><span>我的作品是</span><span><em>系統</em>，不是影片。</span></h1><p class="hero-lede">我把團隊腦中的經驗、散落的工具和容易出錯的作業，整理成有輸入、規則、人工 Gate、輸出與驗證的 AI 工作流。</p><div class="hero-actions"><a class="button primary" href="#work">看系統案例</a><a class="button secondary" href={`${base}about/`}>看經歷與角色</a></div></div>
+    <aside class="hero-proof" data-reveal><div class="proof-heading"><span>LIVE EVIDENCE</span><strong>不是提案，是可核對的輸出</strong></div><div class="proof-grid"><div><strong>3</strong><span>短影音公司 AI 作業系統</span></div><div><strong>7</strong><span>LINE 測驗完成使用者</span></div><div><strong>2+</strong><span>Slack 外部使用者</span></div><div><strong>2×6</strong><span>Meta API 輪播素材</span></div></div><p>每個數字都標示來源日期與邊界；Mock、Candidate 和正式外部整合分開。</p></aside>
+  </div>
+  <div class="hero-marquee" aria-hidden="true"><span>需求拆解</span><i>→</i><span>流程設計</span><i>→</i><span>Agent 實作</span><i>→</i><span>人工 Gate</span><i>→</i><span>Read-back</span><i>→</i><span>交付</span></div>
+</section>
+<section id="work" class="section-wrap work-intro">
+  <div class="section-title" data-reveal><p class="eyebrow">SELECTED SYSTEMS / 01</p><h2>短影音公司的作品：<br />三套作業系統</h2><p>影片只作為系統輸入與產業語境。真正的作品是把操盤知識、帳號診斷與陌生開發，做成可複製、可停止、可驗證的流程。</p></div>
+  <div class="project-list flagship-list">{shortVideoSystems.map((project) => <ProjectCard project={project} />)}</div>
+</section>
+<section class="section-wrap operations-section">
+  <div class="section-title" data-reveal><p class="eyebrow">VERIFIED OPERATIONS / 02</p><h2>真正跑過的外部系統</h2><p>LINE、Slack、Meta API 與 Google 的整合案例，均以正式 Webhook、外部使用者、API read-back 或公開網址作為證據。</p></div>
+  <div class="project-grid">{operationalSystems.map((project) => <ProjectCard project={project} compact />)}</div>
+</section>
+<section id="method" class="method-section section-wrap">
+  <div class="section-title inverse" data-reveal><p class="eyebrow">HOW I WORK / 03</p><h2>我負責的不是「叫 AI 做」，<br />而是讓成果能被驗收。</h2></div>
+  <ol class="method-grid"><li data-reveal><span>01</span><strong>定義問題</strong><p>先說清楚使用者、入口、狀態、例外與完成條件。</p></li><li data-reveal><span>02</span><strong>編碼知識</strong><p>把人腦判斷整理成規則、profiles、SOP 與 Skill。</p></li><li data-reveal><span>03</span><strong>安排實作</strong><p>以 Hermes 做 PM／QA，Agent 負責執行，必要時獨立複審。</p></li><li data-reveal><span>04</span><strong>設人工 Gate</strong><p>寄信、發布、通知等外部副作用，沒有授權就停止。</p></li><li data-reveal><span>05</span><strong>回讀驗證</strong><p>用 API、SQLite、公開 URL、測試或 Manifest 核對結果。</p></li><li data-reveal><span>06</span><strong>留下邊界</strong><p>Mock、Candidate、失敗與第三方貢獻都明確標示。</p></li></ol>
+</section>
+<section class="section-wrap evidence-section"><div class="evidence-board" data-reveal><div><p class="eyebrow">SYSTEMS LAB / 04</p><h2>{labProjects[0].title}</h2><p>{labProjects[0].summary}</p><a class="text-link light" href={`${base}work/${labProjects[0].slug}/`}>查看 Candidate 與尚缺證據 ↗</a></div><div class="lab-status"><span>CANDIDATE</span><strong>不把開發中<br />寫成已落地</strong><small>完整閉環完成前，不進首頁成功案例。</small></div></div></section>
+<section class="contact-section section-wrap" id="contact"><div data-reveal><p class="eyebrow">CONTACT / 05</p><h2>如果你要的不是一個 AI Demo，<br />而是一套能落地的工作方式。</h2><a class="contact-link" href="mailto:vin96005@gmail.com">vin96005@gmail.com <span>↗</span></a><p>台中現場或可常駐的全遠端合作。</p></div></section>
+</BaseLayout>

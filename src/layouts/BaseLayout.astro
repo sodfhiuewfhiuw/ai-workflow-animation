@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string; ogImage?: string; }
+const {
+  title = '江祐誠｜AI 應用與流程整合',
+  description = '把模糊需求整理成可執行、可驗證、可交付的 AI 作業系統。',
+  ogImage = 'covers/portfolio-overview.webp'
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const imageUrl = new URL(`${base}${ogImage}`, Astro.site ?? Astro.url.origin);
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} /><meta name="theme-color" content="#101713" />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} /><link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={title} />
+  <meta property="og:description" content={description} /><meta property="og:image" content={imageUrl} /><meta property="og:locale" content="zh_TW" />
+  <title>{title}</title>
+</head>
+<body>
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href={base} aria-label="回首頁"><span class="brand-monogram">JY</span><span><strong>江祐誠</strong><small>AI SYSTEMS PORTFOLIO</small></span></a>
+    <nav aria-label="主要導覽"><a href={`${base}#work`}>系統作品</a><a href={`${base}#method`}>工作方法</a><a href={`${base}about/`}>經歷</a><a class="nav-cta" href="mailto:vin96005@gmail.com">聯絡</a></nav>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <div><strong>江祐誠｜AI 應用與流程整合</strong><p>台中／可常駐的全遠端 · <a href="mailto:vin96005@gmail.com">vin96005@gmail.com</a></p></div>
+    <p class="template-credit">Based on <a href="https://github.com/manuelernestog/astrofy" target="_blank" rel="noreferrer">Astrofy</a> (MIT), redesigned for evidence-first system case studies.</p>
+  </footer>
+</div>
+<script is:inline>
+  const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.08 });
+  document.querySelectorAll('[data-reveal]').forEach((node) => observer.observe(node));
+</script>
+</body></html>

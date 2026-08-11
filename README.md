@@ -1,27 +1,11 @@
-# AI Workflow Animation
+# 江祐誠｜AI Systems Portfolio
 
-Campaign-style portfolio site for AI workflow implementation cases.
-
-## Local Development
+Evidence-first portfolio adapted from [Astrofy](https://github.com/manuelernestog/astrofy) under the MIT License.
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
-npm run lint
 npm run build
 ```
 
-## GitHub Pages
-
-The site is configured to deploy to GitHub Pages from the `main` branch through GitHub Actions.
-
-Production URL:
-
-```text
-https://sodfhiuewfhiuw.github.io/ai-workflow-animation/
-```
+GitHub Pages deployment runs from `.github/workflows/deploy.yml`.

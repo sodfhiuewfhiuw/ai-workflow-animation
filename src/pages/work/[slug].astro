@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, type Project } from '../../data/projects';
+export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
+interface Props { project: Project; }
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const statusClass = project.status.toLowerCase().replaceAll(' ', '-');
+---
+<BaseLayout title={`${project.title}｜江祐誠`} description={project.summary} ogImage={`covers/${project.cover}`}>
+<article class="case-page">
+  <header class="case-hero section-wrap">
+    <div class="case-hero-copy" data-reveal><a class="back-link" href={`${base}#work`}>← 回系統作品</a><div class="case-kicker"><span>{project.number}</span><span>{project.category}</span><span>{project.date}</span></div><h1>{project.title}</h1><p>{project.summary}</p><span class={`status-pill large ${statusClass}`}>{project.status}</span></div>
+    <div class="case-hero-cover" data-reveal><img src={`${base}covers/${project.cover}`} alt={`${project.title}流程圖`} /></div>
+  </header>
+  <section class="case-body section-wrap">
+    <div class="case-narrative"><section data-reveal><p class="eyebrow">THE PROBLEM</p><h2>為什麼需要這套系統</h2><p>{project.problem}</p></section><section data-reveal><p class="eyebrow">MY ROLE</p><h2>我負責什麼</h2><p>{project.role}</p></section></div>
+    <aside class="case-evidence" data-reveal><p class="eyebrow">EVIDENCE SNAPSHOT</p><div>{project.evidence.map((item) => <span><strong>{item.value}</strong><small>{item.label}</small></span>)}</div></aside>
+  </section>
+  <section class="flow-section section-wrap"><p class="eyebrow">SYSTEM FLOW</p><h2>從輸入走到可驗證輸出</h2><ol class="flow-track">{project.flow.map((step, index) => <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong></li>)}</ol></section>
+  <section class="deliverables-section section-wrap"><div data-reveal><p class="eyebrow">DELIVERABLES</p><h2>實際留下的東西</h2><ul class="checked-list">{project.outputs.map((item) => <li>{item}</li>)}</ul></div><div class="boundary-card" data-reveal><p class="eyebrow">BOUNDARIES</p><h2>不誇大的地方</h2><ul>{project.boundaries.map((item) => <li>{item}</li>)}</ul></div></section>
+  <section class="case-footer section-wrap"><div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div><a class="button primary" href={`${base}#work`}>看其他系統</a></section>
+</article>
+</BaseLayout>
