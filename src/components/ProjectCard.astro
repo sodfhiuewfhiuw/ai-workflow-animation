@@ -12,7 +12,7 @@ const statusClass = project.status.toLowerCase().replaceAll(' ', '-');
   </a>
   <div class="project-copy">
     <div class="project-meta"><span>{project.number}</span><span>{project.category}</span><time>{project.date}</time></div>
-    <h3><a href={`${base}work/${project.slug}/`}>{project.title}</a></h3><p>{project.summary}</p>
+    <h3><a href={`${base}work/${project.slug}/`}>{project.title}</a></h3><p class="project-subtitle">{project.subtitle}</p><p>{project.summary}</p>
     <div class="mini-evidence">{project.evidence.map((item) => <span><strong>{item.value}</strong><small>{item.label}</small></span>)}</div>
     <a class="text-link" href={`${base}work/${project.slug}/`}>查看系統案例 <span aria-hidden="true">↗</span></a>
   </div>

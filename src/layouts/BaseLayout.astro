@@ -2,8 +2,8 @@
 import '../styles/global.css';
 interface Props { title?: string; description?: string; ogImage?: string; }
 const {
-  title = '江祐誠｜AI 應用與流程整合',
-  description = '把模糊需求整理成可執行、可驗證、可交付的 AI 作業系統。',
+  title = '江祐誠｜AI 應用整合與流程落地',
+  description = '把業務需求，轉成真正能運作的 AI 工作流程。',
   ogImage = 'covers/portfolio-overview.webp'
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -23,12 +23,12 @@ const imageUrl = new URL(`${base}${ogImage}`, Astro.site ?? Astro.url.origin);
 <body>
 <div class="page-shell">
   <header class="site-header">
-    <a class="brand" href={base} aria-label="回首頁"><span class="brand-monogram">JY</span><span><strong>江祐誠</strong><small>AI SYSTEMS PORTFOLIO</small></span></a>
+    <a class="brand" href={base} aria-label="回首頁"><span class="brand-monogram">JY</span><span><strong>江祐誠</strong><small>AI WORKFLOW INTEGRATION</small></span></a>
     <nav aria-label="主要導覽"><a href={`${base}#work`}>系統作品</a><a href={`${base}#method`}>工作方法</a><a href={`${base}about/`}>經歷</a><a class="nav-cta" href="mailto:vin96005@gmail.com">聯絡</a></nav>
   </header>
   <main><slot /></main>
   <footer class="site-footer">
-    <div><strong>江祐誠｜AI 應用與流程整合</strong><p>台中／可常駐的全遠端 · <a href="mailto:vin96005@gmail.com">vin96005@gmail.com</a></p></div>
+    <div><strong>江祐誠｜AI 應用整合與流程落地</strong><p>台中／可常駐的全遠端 · <a href="mailto:vin96005@gmail.com">vin96005@gmail.com</a></p></div>
     <p class="template-credit">Based on <a href="https://github.com/manuelernestog/astrofy" target="_blank" rel="noreferrer">Astrofy</a> (MIT), redesigned for evidence-first system case studies.</p>
   </footer>
 </div>

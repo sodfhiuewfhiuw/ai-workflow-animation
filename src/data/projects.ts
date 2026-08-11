@@ -7,12 +7,19 @@ export interface Project {
   shortTitle: string;
   status: ProjectStatus;
   category: string;
+  subtitle: string;
   summary: string;
-  problem: string;
-  role: string;
+  background: string[];
+  questions?: string[];
+  roleIntro: string;
+  roleItems: string[];
   flow: string[];
+  outputsTitle: string;
   outputs: string[];
   evidence: { value: string; label: string }[];
+  applications: string[];
+  applicationNote?: string;
+  boundaryTitle: string;
   boundaries: string[];
   tags: string[];
   cover: string;
@@ -23,99 +30,145 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'short-video-script-engine', number: '01', title: 'Kevin 短影音腳本引擎', shortTitle: '短影音腳本引擎',
-    status: 'ARTIFACT VERIFIED', category: 'SHORT-VIDEO OPERATIONS OS', date: '2026.05', featured: true, cover: 'script-engine.webp',
-    summary: '把操盤者的判斷、人設、現場語感與拍攝格式，轉成 Agent 可以重複執行的腳本系統。',
-    problem: '一般 LLM 容易直接產出官腔、硬廣告或企劃書式文案，到了拍攝現場卻不像台灣真人會講的話，也缺少可拍動作與節奏。',
-    role: '我負責把公司操盤知識整理成流程、規則、客戶 profiles、品質檢查與可移植 Skill；Kevin 提供操盤邏輯與指定格式。',
-    flow: ['基本資料', '人設建模', '現場模擬', '真人句', '秒數腳本', '拍攝版', '輸出 QA'],
-    outputs: ['主 SKILL.md 與可移植備份包', '客戶／IP profiles 與系列腳本 references', '台灣口語、人話腳本與拍攝版格式規則', '競品研究、營運 SOP 與輸出前檢查表'],
-    evidence: [{ value: '1', label: '主 Skill' }, { value: '多組', label: 'IP Profiles' }, { value: 'ZIP', label: '完整備份' }],
-    boundaries: ['Kevin 的操盤知識不冒充為個人原創。', '系統 Artifact 已保存；未用沒有來源的轉換率包裝成效。', '公司影片只是語境與輸入樣本，不是我的影片作品。'],
-    tags: ['Hermes Skill', 'Knowledge Encoding', 'Script SOP', 'QA']
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Knowledge Encoding / Agent Workflow / Content Operations', date: '2026.05', featured: true, cover: 'script-engine.webp',
+    summary: '將短影音操盤者原本存在於經驗中的人設判斷、語氣、內容結構與拍攝方式，整理成 Agent 可以重複執行的腳本生成流程。',
+    background: [
+      '一般 LLM 能快速產生文案，但直接生成的內容經常偏向企劃書、廣告文案或制式網路文章，缺少台灣真人說話時的自然語氣，也沒有考慮實際拍攝所需要的節奏、動作與秒數。',
+      '真正需要被系統化的並不是「寫一段文案」，而是操盤者如何理解人物、判斷內容方向，並把概念轉換成現場可以直接拍攝的腳本。'
+    ],
+    roleIntro: '負責將既有操盤經驗轉換成可執行的 AI 工作流程，包括：',
+    roleItems: ['操盤知識整理與規則化','IP／人物 Profile 架構','腳本生成流程設計','台灣口語與真人語感規則','拍攝版輸出格式','Agent Skill 建置','輸出品質檢查與 QA','可移植的備份與知識結構'],
+    flow: ['基本資料','人設建模','情境與現場模擬','真人語句轉換','秒數與節奏配置','拍攝版腳本','輸出 QA'],
+    outputsTitle: '完成成果',
+    outputs: ['1 套主要 Agent Skill','多組 IP Profiles','客戶與系列腳本 References','台灣口語與真人腳本規則','拍攝版格式規範','競品研究資料','營運 SOP','輸出前 QA Checklist','完整可移植備份'],
+    evidence: [{ value: '1 套', label: '主要 Agent Skill' },{ value: '多組', label: 'IP Profiles' },{ value: '完整', label: '可移植備份' }],
+    applications: ['短影音公司','品牌內容團隊','多 IP／多帳號內容製作','創作者團隊','企業內部文案與內容 SOP','將資深人員經驗轉換成 AI 可使用的知識系統'],
+    applicationNote: '這套方法的核心並不限定於短影音，也能延伸至客服話術、銷售腳本、顧問判斷、教育內容或其他高度依賴個人經驗的工作。',
+    boundaryTitle: '驗證範圍',
+    boundaries: ['系統保存的是操盤者提供的知識與本人完成的流程整合。','不將合作方原有的專業知識宣稱為個人原創。','不以沒有可靠來源的轉換率或營收數據包裝成果。'],
+    tags: ['Knowledge Encoding','Agent Workflow','Content Operations','QA']
   },
   {
     slug: 'short-video-audit-system', number: '02', title: 'IE 短影音成交健檢系統', shortTitle: '短影音成交健檢',
-    status: 'ARTIFACT VERIFIED', category: 'SHORT-VIDEO OPERATIONS OS', date: '2026.05', featured: true, cover: 'audit-system.webp',
-    summary: '把影片流量拆成觀看、理解、信任、互動與名單五層，交付可執行的成交診斷。',
-    problem: '品牌有影片、有流量，卻不知道哪些內容有效、卡在哪一層，以及流量是否有被 LINE、表單或私訊承接。',
-    role: '我建立固定取證、分析、報告生成與 QA 工作流，要求所有判斷回到真實帳號、可播放影片與公開數據。',
-    flow: ['表單輸入', '帳號查證', '10 支影片', '五層診斷', '5 頁報告', 'QR 承接', 'PDF QA'],
-    outputs: ['ie-short-video-audit Skill', 'ie-open-design-report Skill', 'ie-outreach-dual-control Skill', '報告結構、禁止用語、QA checklist 與 Agent setup'],
-    evidence: [{ value: '10', label: '實看片數' }, { value: '5頁', label: 'A4 報告' }, { value: '3', label: 'Skill 模組' }],
-    boundaries: ['只使用公開可驗證的帳號與影片資料。', '不補寫營收、轉換率或看不到的平台後台數字。', 'KK／TikTok 案例有觀察與報告紀錄；網站不公開個資。'],
-    tags: ['Audit', 'Evidence', 'Open Design', 'PDF QA']
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Audit / Evidence Workflow / Report Automation', date: '2026.05', featured: true, cover: 'audit-system.webp',
+    summary: '將短影音帳號從單純觀看流量，拆解成「觀看、理解、信任、互動、名單承接」五個階段，建立可重複執行的內容診斷流程。',
+    background: ['許多品牌持續產出短影音，也累積一定觀看數，但只有觀看數並不足以判斷內容是否真正把使用者帶進下一步。','因此需要一套不只看流量，而是能找出「成交流程卡在哪裡」的診斷方式。'],
+    questions: ['使用者有沒有停下來看？','是否理解品牌在提供什麼？','是否建立信任？','是否產生互動？','最後是否進入 LINE、表單、私訊或其他承接入口？'],
+    roleIntro: '負責建立：',
+    roleItems: ['帳號與影片取證流程','公開資料驗證規則','固定影片抽樣方式','五層成交診斷模型','AI 分析流程','報告自動生成','PDF 品質檢查','Agent Skills 與操作流程'],
+    flow: ['需求表單','帳號與來源確認','實際觀看 10 支影片','五層成交診斷','產生分析報告','設計轉換承接建議','PDF QA'],
+    outputsTitle: '完成成果',
+    outputs: ['實際分析 10 支影片','5 頁 A4 診斷報告','3 組專用 Agent Skill','固定報告架構','分析規則','禁止推測項目','QA Checklist','Agent Setup'],
+    evidence: [{ value: '10 支', label: '實際觀看影片' },{ value: '5 頁', label: 'A4 診斷報告' },{ value: '3 組', label: '專用 Agent Skill' }],
+    applications: ['品牌短影音健檢','社群內容顧問','行銷代理商','客戶提案前診斷','內容策略檢討','顧問型服務的前端需求分析'],
+    applicationNote: '也可以進一步延伸成「帳號資料蒐集 → AI 初步分析 → 顧問複核 → 自動產生報告」的標準化顧問流程。',
+    boundaryTitle: '驗證範圍',
+    boundaries: ['所有判斷皆要求回到可實際瀏覽的帳號、影片與公開資料。','不讓模型自行推測不存在的數據。','不自行補寫營收、後台數據或無法取得的轉換率。'],
+    tags: ['Content Audit','Evidence Workflow','Report Automation','PDF QA']
   },
   {
-    slug: 'outreach-email-system', number: '03', title: 'IE 獅陌開名單與 Email 推送系統', shortTitle: '陌開與 Email 系統',
-    status: 'ARTIFACT VERIFIED', category: 'SHORT-VIDEO OPERATIONS OS', date: '2026.05', featured: true, cover: 'outreach-system.webp',
-    summary: '把公開名單搜尋、去重、Email 驗證、分級、人工授權、寄送與 Sent 查證串成安全流程。',
-    problem: '陌生開發容易重複找名單、猜信箱、寄錯對象、殘留模板變數，或在寄送中斷後重複寄信。',
-    role: '我定義名單 schema、公開來源規則、A／B／C／skip 分級、placeholder QA、人工寄送 Gate 與 Gmail read-back。',
-    flow: ['舊名單去重', '公開 Lead', 'URL 驗證', 'Email 查證', '分級', '人工 Gate', 'Sent 回讀'],
-    outputs: ['公開 Lead 搜尋與來源驗證規則', '名單去重、分級與未寄原因欄位', '共同模板與 placeholder QA', 'Gmail 寄件備份查證與避免重寄規則'],
-    evidence: [{ value: 'A/B/C', label: 'Lead 分級' }, { value: 'HUMAN', label: '寄送 Gate' }, { value: 'READ-BACK', label: 'Sent 查證' }],
-    boundaries: ['沒有公開 Email 就不猜，也不自行改成私訊。', '沒有明確授權不寄送。', '檢查時沒有啟用 cron；不宣稱持續自動寄信或帶來營收。'],
-    tags: ['Lead Ops', 'Gmail', 'Human Gate', 'Fail-safe']
+    slug: 'outreach-email-system', number: '03', title: 'IE 陌生開發名單與 Email 推送系統', shortTitle: '陌開與 Email 系統',
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Lead Operations / Email Automation / Human Approval', date: '2026.05', featured: true, cover: 'outreach-system.webp',
+    summary: '將陌生開發從「找資料、整理名單、找 Email、寫信、寄信」拆解成具有驗證、去重、分級與人工授權的完整工作流程。',
+    background: ['陌生開發若大量依靠人工操作，很容易重複搜尋與寄信、找到錯誤聯絡方式，或在系統中斷後再次寄送。','因此真正需要的不是一個「自動寄信 Agent」，而是一套具有安全控制與狀態記錄的 Lead Operations 流程。'],
+    questions: ['重複搜尋相同客戶','重複寄信','找到錯誤 Email','猜測不存在的聯絡方式','名單品質沒有分級','Email 模板殘留變數','系統中斷後再次寄送','無法確認郵件是否真的寄出'],
+    roleIntro: '負責設計：',
+    roleItems: ['Lead 資料 Schema','公開來源搜尋規則','歷史名單去重','公司與網址驗證','Email 驗證','A／B／C／Skip Lead 分級','Email Template','Placeholder QA','人工寄送確認','Gmail Sent 結果回讀','避免重複寄件機制'],
+    flow: ['舊名單去重','搜尋公開 Lead','公司與網址驗證','Email 查證','Lead 分級','產生寄件內容','人工確認','Gmail 發送','Sent Mail 驗證'],
+    outputsTitle: '完成成果',
+    outputs: ['Lead 搜尋規則','公開來源驗證方法','名單去重流程','A／B／C Lead 分級','未寄送原因記錄','共用 Email Template','Placeholder QA','人工發送控制','Gmail Sent 查證','重寄防護規則'],
+    evidence: [{ value: 'A/B/C', label: 'Lead 分級' },{ value: '人工', label: '發送確認' },{ value: 'Sent', label: '寄件結果查證' }],
+    applications: ['B2B 業務開發','顧問服務陌生開發','合作夥伴尋找','招商','企業採購開發','Agency 客戶開發','需要大量資料蒐集但不能直接全自動寄信的場景'],
+    applicationNote: '系統也能進一步串接 CRM 或 Google Sheets，形成完整的 Lead Pipeline。',
+    boundaryTitle: '驗證與安全原則',
+    boundaries: ['沒有公開 Email 時不自行猜測地址。','未經人工明確授權不執行寄送。','寄送結果必須回到 Gmail Sent 等實際來源確認。','不將「模型產生 Email」視為「Email 已寄出」。'],
+    tags: ['Lead Operations','Email Automation','Human Approval','Gmail']
   },
   {
     slug: 'line-quiz-learning-system', number: '04', title: 'LINE 課堂測驗與個人盲點分析系統', shortTitle: 'LINE 測驗系統',
-    status: 'APPROVED', category: 'LEARNING OPERATIONS', date: '2026.08', featured: true, cover: 'line-quiz.webp',
-    summary: '學生在 LINE 完成測驗後，系統即時計分、標記錯誤概念，產生每個人的盲點與回饋。',
-    problem: '課後測驗若只得到分數，教師看不到每位學生卡在哪個概念，也難以把結果快速回饋給學生。',
-    role: '我鎖定系統範圍、定義題庫與錯誤概念、安排 Agent 實作，並以正式 Webhook、SQLite、測試與 read-back 驗收。',
-    flow: ['LINE Webhook', '15 題作答', '即時計分', '錯誤概念', '盲點分析', '個人回饋', '教師後台'],
-    outputs: ['15 題題庫、11 個學習目標、45 個錯誤概念標籤', 'LINE Webhook 簽章驗證與正式 Verify', '非同步分析 Worker、SQLite Outbox、重送與冪等控制', '教師 Dashboard、CSV 匯出與題庫管理'],
-    evidence: [{ value: '7', label: '完成使用者' }, { value: '8', label: '完成作答' }, { value: '14', label: 'SENT Outbox' }],
-    boundaries: ['公開頁面不暴露原始 LINE ID。', '教師後台只綁 loopback，公開 Host 封鎖。', '數據是 2026-08-11 的匿名快照，不把它寫成長期活躍人數。'],
-    tags: ['LINE API', 'Webhook', 'SQLite', 'Personalized Feedback']
+    status: 'APPROVED', category: 'SELECTED PROJECT', subtitle: 'Learning Operations / LINE API / Personalized Feedback', date: '2026.08', featured: true, cover: 'line-quiz.webp',
+    summary: '將 LINE 作為學生作答入口，在完成測驗後即時計分、辨識錯誤概念，並產生個人化學習盲點與回饋。',
+    background: ['傳統課後測驗通常只留下「幾分」，但對教師與學生真正有價值的資訊是：到底是哪一個概念沒有理解？','如果教師需要逐一整理每名學生的答案、錯題與回饋，在人數增加後會產生大量行政工作。','因此這套系統將作答、計分、概念標記、AI 分析與教師管理整合成一條學習流程。'],
+    roleIntro: '負責：',
+    roleItems: ['定義系統 MVP 範圍','學習流程設計','題庫結構','學習目標定義','錯誤概念標籤','Agent 實作規劃','LINE Webhook 整合','SQLite 狀態管理','個人化分析流程','教師 Dashboard','系統測試與驗收'],
+    flow: ['LINE Webhook','15 題測驗','即時計分','錯誤概念標記','個人盲點分析','個人回饋','教師後台'],
+    outputsTitle: '完成成果',
+    outputs: ['15 題正式題庫','11 個學習目標','45 個錯誤概念標籤','LINE Webhook 簽章驗證','非同步分析 Worker','SQLite Outbox','重送與冪等控制','教師 Dashboard','CSV 匯出','題庫管理功能'],
+    evidence: [{ value: '7 名', label: '完成使用者' },{ value: '8 次', label: '完整作答' },{ value: '14 筆', label: 'SENT Outbox 紀錄' }],
+    applications: ['補習班','證照培訓','企業教育訓練','員工新人訓練','課後複習','教學成效追蹤','個人化學習建議'],
+    applicationNote: '核心價值是將「只有分數的測驗」進一步轉換成「可以知道學生為什麼答錯」的學習資料。實際驗證數據為 2026-08-11 系統快照。',
+    boundaryTitle: '資料與安全邊界',
+    boundaries: ['公開頁面不揭露原始 LINE ID。','教師後台不直接對公開網路開放。','使用者數據為特定驗證日期的快照，不將短期測試數據描述為長期活躍人數。'],
+    tags: ['Learning Operations','LINE API','SQLite','Personalized Feedback']
   },
   {
     slug: 'line-ai-service-system', number: '05', title: 'LINE AI 客服需求蒐集與真人接手系統', shortTitle: 'LINE AI 客服',
-    status: 'VERIFIED', category: 'SERVICE OPERATIONS', date: '2026.08', featured: true, cover: 'line-service.webp',
-    summary: '先辨識需求、建立案件與保存證據，再通知真人接手；外部副作用都有明確邊界。',
-    problem: '客服機器人若只會聊天，需求容易散落、無法追蹤，也可能在不確定時錯誤通知或重複建立案件。',
-    role: '我定義關鍵詞 Gate、案件狀態、Drive 證據、Slack 真人接手與 fail-closed 規則，並驗證外部 API read-back。',
-    flow: ['LINE 訊息', '需求 Gate', 'RAG 回覆', '建立案件', 'Drive 證據', 'Slack 接手', '狀態追蹤'],
-    outputs: ['需求蒐集與案件狀態來源', 'Google Drive 建檔與 Slack 真人通知', 'History API／Drive API read-back', '進階版本的 RAG、追蹤 Worker 與 Outbox 模式'],
-    evidence: [{ value: '200', label: 'API 回應' }, { value: 'CREATED', label: 'Drive 證據' }, { value: 'SENT', label: 'Slack 回讀' }],
-    boundaries: ['早期外部整合閉環與後續本機進階版分開描述。', '目前測試預設使用 Outbox，不拿 Mock 冒充真通知。', 'Token、客戶資料與 Slack 私人內容不公開。'],
-    tags: ['LINE', 'RAG', 'Drive API', 'Slack Handoff']
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Service Operations / RAG / Google Drive / Slack Handoff', date: '2026.08', featured: true, cover: 'line-service.webp',
+    summary: '將 LINE AI 從單純問答機器人，進一步設計成具有需求判斷、案件建立、資料保存與真人接手機制的服務流程。',
+    background: ['AI 客服如果只有「聊天」功能，使用者需求仍可能散落在紀錄中，案件狀態無法追蹤，真人接手時也需要重新詢問。','因此系統的重點不是讓 AI 回答所有問題，而是建立 AI 與真人之間可交接的服務流程。'],
+    questions: ['使用者需求散落在聊天紀錄','無法知道案件目前處理到哪裡','AI 不知道什麼時候應停止','真人接手時需要重新詢問一次','案件資訊沒有集中保存','系統可能重複建立案件或通知'],
+    roleIntro: '負責設計：',
+    roleItems: ['LINE 使用者入口','需求辨識規則','關鍵詞與條件判斷','RAG 回覆','案件資料結構','案件狀態管理','Google Drive 建檔','Slack 真人接手通知','Fail-closed 安全邏輯','API 結果驗證','Outbox 模式','後續追蹤 Worker'],
+    flow: ['LINE 訊息','需求辨識','RAG 回覆','判斷是否建立案件','Google Drive 保存資訊','Slack 通知真人','後續狀態追蹤'],
+    outputsTitle: '已驗證成果',
+    outputs: ['API HTTP 200 回應','Google Drive 建檔成功','Slack 通知與結果驗證','外部 API Read-back','進階本機版本加入 RAG','Tracking Worker','Outbox Pattern','更完整的狀態與錯誤控制'],
+    evidence: [{ value: 'HTTP 200', label: 'API 回應' },{ value: '成功', label: 'Google Drive 建檔' },{ value: 'Read-back', label: '外部結果驗證' }],
+    applications: ['LINE 官方帳號客服','顧問需求蒐集','報修系統','售後服務','預約前需求整理','客戶案件建立','中小企業 AI 客服導入','AI 初步處理＋真人最終服務模式'],
+    applicationNote: '真正降低的不是「客服人數」，而是真人接手前重複蒐集與整理資訊的成本。',
+    boundaryTitle: '驗證與安全邊界',
+    boundaries: ['正式外部整合與後續本機進階版本分開描述。','測試環境預設使用 Outbox，避免開發過程意外觸發真實通知。','Token、客戶資料與 Slack 私人內容不公開。'],
+    tags: ['Service Operations','RAG','Google Drive','Slack Handoff']
   },
   {
     slug: 'slack-community-ai', number: '06', title: 'Hermes × Slack 社群 AI 助理', shortTitle: 'Slack 社群 AI',
-    status: 'VERIFIED', category: 'COMMUNITY OPERATIONS', date: '2026.07', featured: true, cover: 'slack-ai.webp',
-    summary: '讓社群成員在 Slack Thread 共同使用 Hermes，而不是只有管理者自己的 UID 能操作。',
-    problem: '單一 UID 白名單讓其他社群成員無法使用 AI；頻道、群組與訊息事件權限也需要完整配置。',
-    role: '我要求改為社群開放設定、補齊事件權限，並用不同成員帳號驗證 Slack → Hermes → 回覆的多輪鏈路。',
-    flow: ['成員提問', 'Slack Socket', 'Hermes Gateway', '模型處理', '回送 Slack', 'Thread 追問'],
-    outputs: ['Slack Socket Mode 與 Hermes Gateway 串接', '社群全員可使用的允許規則', '頻道／群組／訊息事件權限設定', '看不到完整群組歷史時，明確說明限制而不捏造統計'],
-    evidence: [{ value: '2+', label: '外部使用者' }, { value: 'MULTI', label: '多輪對話' }, { value: 'LOG', label: 'Gateway 證據' }],
-    boundaries: ['公開時匿名化姓名、頭像、Workspace ID 與頻道名稱。', '現有外部使用以一般問答為主，不包裝成大型企業導入。', 'Token 與私人對話永不公開。'],
-    tags: ['Slack', 'Socket Mode', 'Gateway', 'Community AI']
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Community AI / Slack Socket Mode / AI Gateway', date: '2026.07', featured: true, cover: 'slack-ai.webp',
+    summary: '將原本只能由管理者單獨使用的 AI Agent 整合至 Slack，讓不同社群成員可以直接在頻道與 Thread 中共同使用 AI。',
+    background: ['原有 AI Gateway 採用單一 UID 白名單，導致只有管理者本人可以操作。','若希望 AI 真正進入團隊或社群，還需要處理不同成員的使用權限、Slack Event 權限、Thread 上下文與 Gateway 路由。'],
+    questions: ['不同成員的使用權限','Slack Event 權限','Channel 與 Group 訊息','Thread 上下文','多輪對話','Gateway 路由'],
+    roleIntro: '負責：',
+    roleItems: ['重新設計社群存取規則','Slack Socket Mode 串接','Hermes Gateway 整合','Event 權限設定','Channel／Group 使用情境','多使用者測試','Thread 多輪對話驗證','Gateway Log 驗證'],
+    flow: ['Slack 成員提問','Slack Socket Mode','Hermes Gateway','模型處理','回傳 Slack','Thread 持續追問'],
+    outputsTitle: '實際成果',
+    outputs: ['Slack Socket Mode 與 Hermes Gateway 串接','社群多成員使用規則','Channel／Group／Message Event 權限配置','2 名以上外部實際使用者','多輪對話驗證','Gateway Log 證據'],
+    evidence: [{ value: '2+ 名', label: '外部實際使用者' },{ value: '多輪', label: 'Thread 對話驗證' },{ value: 'Log', label: 'Gateway 證據' }],
+    applications: ['公司內部 AI 助理','Slack 團隊知識助手','教育社群 AI','技術團隊支援 Bot','專案協作 AI','社群問答系統','未來結合 RAG 的企業內部知識入口'],
+    boundaryTitle: '資料邊界',
+    boundaries: ['公開案例將使用者姓名、Workspace ID、頭像與頻道名稱匿名化。','目前驗證規模以社群實際使用為主，不將其包裝為大型企業部署案例。','私人對話與 Token 不公開。'],
+    tags: ['Community AI','Slack Socket Mode','Hermes Gateway','Thread']
   },
   {
-    slug: 'social-api-publishing', number: '07', title: '品牌社群 API 自動發布與品質 Gate', shortTitle: '社群 API 發布',
-    status: 'VERIFIED', category: 'CONTENT OPERATIONS', date: '2026.08', featured: true, cover: 'social-api.webp',
-    summary: '從素材比例、文案、人工作業 Gate 到 Meta API 發布與公開 permalink 回讀的完整閉環。',
-    problem: '社群內容若只做到產圖與文案，仍可能在比例、排序、重複發布或 API 狀態上失敗。',
-    role: '我規劃內容節奏、人工確認與停止條件，要求發布後以 post id、timestamp、permalink 和 read-back 驗證。',
-    flow: ['內容研究', '素材產出', '尺寸 QA', 'Human Gate', 'Meta API', '公開回讀'],
-    outputs: ['Instagram 六張輪播發布流程', 'Threads 發布與公開 permalink', '素材比例、文案與重複發布防護', 'Manifest、publish-result 與 read-back verify'],
-    evidence: [{ value: '2×6', label: '輪播素材' }, { value: '200', label: 'HTTP' }, { value: 'URL', label: '公開回讀' }],
-    boundaries: ['未經人工確認不對外發布。', '不把素材生成完成當成發布完成。', '公開品牌資料與私人憑證分離。'],
-    tags: ['Meta API', 'Instagram', 'Threads', 'Read-back']
+    slug: 'social-api-publishing', number: '07', title: '品牌社群 API 自動發布與品質控制系統', shortTitle: '社群 API 發布',
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Operations / Meta API / Human Approval / Read-back', date: '2026.08', featured: true, cover: 'social-api.webp',
+    summary: '將社群內容從素材產生、尺寸檢查、文案整理、人工確認，到 Instagram／Threads API 發布與公開結果驗證串成完整流程。',
+    background: ['AI 可以快速生成圖片與文案，但「素材產生完成」並不等於「社群貼文發布完成」。','實際發布仍可能發生比例、排序、文案、API 或重複發布問題，因此流程必須包含發布前品質檢查、人工確認，以及發布後的結果驗證。'],
+    questions: ['圖片比例錯誤','輪播順序錯誤','文案版本錯誤','API 呼叫失敗','重複發布','系統顯示成功但公開頁面不存在'],
+    roleIntro: '負責：',
+    roleItems: ['內容流程設計','素材比例規範','文案整理','發布前 QA','人工確認節點','Meta API 整合','Instagram 輪播發布','Threads 發布','Manifest 紀錄','Post ID／Timestamp／Permalink 驗證','重複發布防護'],
+    flow: ['內容研究','素材與文案產出','尺寸與內容 QA','人工確認','Meta API 發布','公開網址回讀驗證'],
+    outputsTitle: '已驗證成果',
+    outputs: ['2 組 Instagram 六張輪播素材','Meta API HTTP 200','Instagram 輪播 API 流程','Threads API 發布','公開 Permalink 驗證','Manifest','Publish Result','Read-back Verify'],
+    evidence: [{ value: '2 × 6', label: 'Instagram 輪播素材' },{ value: 'HTTP 200', label: 'Meta API' },{ value: 'Permalink', label: '公開結果驗證' }],
+    applications: ['品牌社群營運','多帳號內容管理','行銷代理商','內容團隊','AI 社群內容生產流程','排程發布系統','「研究 → 產出 → 審核 → 發布 → 紀錄」完整 Content Operations'],
+    boundaryTitle: '安全原則',
+    boundaries: ['未經人工確認不執行公開發布。','素材產生完成不視為發布成功。','所有發布結果都需要透過 API 或公開網址再次驗證。','私人 Token 與品牌公開資料分離管理。'],
+    tags: ['Content Operations','Meta API','Human Approval','Read-back']
   },
   {
     slug: 'agent-kanban-orchestration', number: 'LAB', title: '多 Agent 任務編排與交付看板', shortTitle: 'Agent Kanban',
-    status: 'CANDIDATE', category: 'SYSTEMS LAB', date: 'LAB', featured: false, cover: 'agent-kanban.webp',
-    summary: '以開源 Claw-Kanban 為基礎，整合 Gemini-first 執行、獨立 review、狀態與失敗保留。',
-    problem: 'Agent 執行成功碼不代表交付完成；需要把需求、執行、複審、返修與 Done 狀態做成可追蹤閉環。',
-    role: '我負責 PM／QA 流程、橋接腳本、模型路由、驗收規則與失敗保留；不宣稱自行開發 Claw-Kanban。',
-    flow: ['建立任務', 'Gemini 實作', '獨立 Review', '返修', '驗收', 'Done'],
-    outputs: ['本機 Claw-Kanban 部署', 'SQLite 業務狀態來源', 'Gemini-first bridge 與執行／review 日誌', '不把 exit 0 當成果完成的驗收規則'],
-    evidence: [{ value: 'LOCAL', label: '本機部署' }, { value: 'SQLITE', label: '狀態來源' }, { value: 'OPEN', label: '閉環待補' }],
-    boundaries: ['目前是 Candidate，不列成正式成功落地。', '尚缺匿名任務完整走完實作、複審、返修與 Done。', '明確標註開源工具與本人整合貢獻。'],
-    tags: ['Agent Orchestration', 'Kanban', 'Gemini', 'QA']
+    status: 'CANDIDATE', category: 'SYSTEMS LAB', subtitle: 'Agent Orchestration / Kanban / Gemini / QA', date: '開發驗證中', featured: false, cover: 'agent-kanban.webp',
+    summary: '以開源 Claw-Kanban 為基礎，整合 Gemini-first 執行、獨立 Review、任務狀態、返修流程與失敗紀錄。',
+    background: ['在多 Agent 工作流程中，一個 Agent 回傳 Success 或 Process Exit 0，只能代表程式執行結束，並不能證明成果符合需求。','因此需要把需求、執行、Review、發現問題、返修、驗收與 Done 變成可以追蹤的工作狀態。'],
+    roleIntro: '負責：',
+    roleItems: ['PM／QA 流程設計','任務狀態規則','Gemini-first 模型路由','Bridge Script','Agent 執行與 Review 分離','驗收條件','失敗狀態保留','SQLite 狀態來源'],
+    flow: ['需求','執行','Review','發現問題','返修','驗收','Done'],
+    outputsTitle: '已完成',
+    outputs: ['本機 Claw-Kanban 部署','SQLite 任務狀態','Gemini-first Bridge','Agent 執行紀錄','Review Log','不以 Exit 0 作為最終完成的驗收規則'],
+    evidence: [{ value: 'Local', label: 'Claw-Kanban 部署' },{ value: 'SQLite', label: '任務狀態' },{ value: 'Candidate', label: '完整閉環待驗證' }],
+    applications: ['AI 軟體開發流程','多 Agent 專案執行','自動化 QA','Research → Execution → Review','Agent 任務派工','長流程 AI 工作管理','人與 AI 混合型專案管理'],
+    applicationNote: '目前仍屬於開發驗證中。尚需以完整匿名任務實際完成「實作 → 獨立 Review → 返修 → 再次驗收 → Done」，完整閉環後才列入正式成功案例。',
+    boundaryTitle: '尚待完成',
+    boundaries: ['完整匿名任務的實作與獨立 Review。','依 Review 結果返修並再次驗收。','完整走到 Done 後才列入正式成功案例。','Claw-Kanban 為開源工具，本人負責流程與整合。'],
+    tags: ['Agent Orchestration','Kanban','Gemini','QA']
   }
 ];
 
