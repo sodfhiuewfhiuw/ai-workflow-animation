@@ -10,7 +10,7 @@ COVERS = {
   'outreach-system.svg': ('OUTREACH + EMAIL SYSTEM', ['DE-DUPE', 'PUBLIC LEAD', 'VERIFY', 'HUMAN GATE', 'SENT CHECK'], '#d88364'),
   'line-quiz.svg': ('LINE LEARNING SYSTEM', ['WEBHOOK', '15 QUESTIONS', 'SCORING', 'BLINDSPOT', 'FEEDBACK'], '#88aa82'),
   'line-service.svg': ('LINE AI SERVICE SYSTEM', ['MESSAGE', 'NEED GATE', 'CASE', 'DRIVE', 'HUMAN HANDOFF'], '#a9c8bb'),
-  'slack-ai.svg': ('SLACK COMMUNITY AI', ['MEMBER', 'SOCKET MODE', 'HERMES', 'RESPONSE', 'THREAD'], '#9db8d2'),
+  'slack-ai.svg': ('SHARED SLACK AI AGENT', ['TEAM MEMBERS', 'SLACK', 'ONE GATEWAY', 'ONE AGENT', 'THREADS'], '#9db8d2'),
   'social-api.svg': ('SOCIAL API PUBLISHING', ['RESEARCH', 'ASSET QA', 'HUMAN GATE', 'META API', 'READ-BACK'], '#d8a77c'),
   'agent-kanban.svg': ('AGENT KANBAN LAB', ['TASK', 'GEMINI', 'REVIEW', 'REPAIR', 'DONE?'], '#c78d74')
 }
