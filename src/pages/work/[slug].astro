@@ -7,7 +7,7 @@ const { project } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const statusClass = project.status.toLowerCase().replaceAll(' ', '-');
 ---
-<BaseLayout title={`${project.title}｜江祐誠`} description={project.summary} ogImage={`covers/${project.cover}`}>
+<BaseLayout title={`${project.title}｜江祐誠`} description={project.summary} ogImage={project.cover}>
 <article class="case-page">
   <header class="case-hero section-wrap">
     <div class="case-hero-copy" data-reveal>
@@ -16,7 +16,7 @@ const statusClass = project.status.toLowerCase().replaceAll(' ', '-');
       <h1>{project.title}</h1><p class="case-subtitle">{project.subtitle}</p><p>{project.summary}</p>
       <span class={`status-pill large ${statusClass}`}>{project.status}</span>
     </div>
-    <div class="case-hero-cover" data-reveal><img src={`${base}covers/${project.cover}`} alt={`${project.title}流程圖`} /></div>
+    <div class="case-hero-cover" data-reveal><img src={`${base}${project.cover}`} alt={`${project.title}專案代表圖`} /></div>
   </header>
 
   <section class="case-body section-wrap">

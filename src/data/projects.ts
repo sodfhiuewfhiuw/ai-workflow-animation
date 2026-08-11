@@ -30,7 +30,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'short-video-script-engine', number: '01', title: 'Kevin 短影音腳本引擎', shortTitle: '短影音腳本引擎',
-    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Knowledge Encoding / Agent Workflow / Content Operations', date: '2026.05', featured: true, cover: 'script-engine.webp',
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Knowledge Encoding / Agent Workflow / Content Operations', date: '2026.05', featured: true, cover: 'projects/short-video-engine.webp',
     summary: '將短影音操盤者原本存在於經驗中的人設判斷、語氣、內容結構與拍攝方式，整理成 Agent 可以重複執行的腳本生成流程。',
     background: [
       '一般 LLM 能快速產生文案，但直接生成的內容經常偏向企劃書、廣告文案或制式網路文章，缺少台灣真人說話時的自然語氣，也沒有考慮實際拍攝所需要的節奏、動作與秒數。',
@@ -50,7 +50,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'short-video-audit-system', number: '02', title: 'IE 短影音成交健檢系統', shortTitle: '短影音成交健檢',
-    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Audit / Evidence Workflow / Report Automation', date: '2026.05', featured: true, cover: 'audit-system.webp',
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Audit / Evidence Workflow / Report Automation', date: '2026.05', featured: true, cover: 'projects/short-video-audit.webp',
     summary: '將短影音帳號從單純觀看流量，拆解成「觀看、理解、信任、互動、名單承接」五個階段，建立可重複執行的內容診斷流程。',
     background: ['許多品牌持續產出短影音，也累積一定觀看數，但只有觀看數並不足以判斷內容是否真正把使用者帶進下一步。','因此需要一套不只看流量，而是能找出「成交流程卡在哪裡」的診斷方式。'],
     questions: ['使用者有沒有停下來看？','是否理解品牌在提供什麼？','是否建立信任？','是否產生互動？','最後是否進入 LINE、表單、私訊或其他承接入口？'],
@@ -68,7 +68,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'outreach-email-system', number: '03', title: 'IE 陌生開發名單與 Email 推送系統', shortTitle: '陌開與 Email 系統',
-    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Lead Operations / Email Automation / Human Approval', date: '2026.05', featured: true, cover: 'outreach-system.webp',
+    status: 'ARTIFACT VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Lead Operations / Email Automation / Human Approval', date: '2026.05', featured: true, cover: 'projects/outreach-system.webp',
     summary: '將陌生開發從「找資料、整理名單、找 Email、寫信、寄信」拆解成具有驗證、去重、分級與人工授權的完整工作流程。',
     background: ['陌生開發若大量依靠人工操作，很容易重複搜尋與寄信、找到錯誤聯絡方式，或在系統中斷後再次寄送。','因此真正需要的不是一個「自動寄信 Agent」，而是一套具有安全控制與狀態記錄的 Lead Operations 流程。'],
     questions: ['重複搜尋相同客戶','重複寄信','找到錯誤 Email','猜測不存在的聯絡方式','名單品質沒有分級','Email 模板殘留變數','系統中斷後再次寄送','無法確認郵件是否真的寄出'],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'line-quiz-learning-system', number: '04', title: 'LINE 課堂測驗與個人盲點分析系統', shortTitle: 'LINE 測驗系統',
-    status: 'APPROVED', category: 'SELECTED PROJECT', subtitle: 'Learning Operations / LINE API / Personalized Feedback', date: '2026.08', featured: true, cover: 'line-quiz.webp',
+    status: 'APPROVED', category: 'SELECTED PROJECT', subtitle: 'Learning Operations / LINE API / Personalized Feedback', date: '2026.08', featured: true, cover: 'projects/line-quiz-learning-analysis.webp',
     summary: '將 LINE 作為學生作答入口，在完成測驗後即時計分、辨識錯誤概念，並產生個人化學習盲點與回饋。',
     background: ['傳統課後測驗通常只留下「幾分」，但對教師與學生真正有價值的資訊是：到底是哪一個概念沒有理解？','如果教師需要逐一整理每名學生的答案、錯題與回饋，在人數增加後會產生大量行政工作。','因此這套系統將作答、計分、概念標記、AI 分析與教師管理整合成一條學習流程。'],
     roleIntro: '負責：',
@@ -103,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'line-ai-service-system', number: '05', title: 'LINE AI 客服需求蒐集與真人接手系統', shortTitle: 'LINE AI 客服',
-    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Service Operations / RAG / Google Drive / Slack Handoff', date: '2026.08', featured: true, cover: 'line-service.webp',
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Service Operations / RAG / Google Drive / Slack Handoff', date: '2026.08', featured: true, cover: 'projects/line-ai-customer-service.webp',
     summary: '將 LINE AI 從單純問答機器人，進一步設計成具有需求判斷、案件建立、資料保存與真人接手機制的服務流程。',
     background: ['AI 客服如果只有「聊天」功能，使用者需求仍可能散落在紀錄中，案件狀態無法追蹤，真人接手時也需要重新詢問。','因此系統的重點不是讓 AI 回答所有問題，而是建立 AI 與真人之間可交接的服務流程。'],
     questions: ['使用者需求散落在聊天紀錄','無法知道案件目前處理到哪裡','AI 不知道什麼時候應停止','真人接手時需要重新詢問一次','案件資訊沒有集中保存','系統可能重複建立案件或通知'],
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'slack-community-ai', number: '06', title: 'Hermes × Slack 多人共用 AI Agent', shortTitle: 'Slack 共用 AI Agent',
-    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Shared Agent / Centralized Management / Slack Threads', date: '2026.07', featured: true, cover: 'slack-ai.webp',
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Shared Agent / Centralized Management / Slack Threads', date: '2026.07', featured: true, cover: 'projects/slack-community-ai.webp',
     summary: '把同一個 Hermes Agent 放進 Slack，讓多名成員從共同入口使用；管理者只需集中維護一套模型、權限、工具與 Gateway。',
     background: ['如果每位成員都要各自安裝 AI 工具、設定模型與保存憑證，維護成本會隨人數增加，使用紀錄也容易散落在不同裝置與帳號。','這個專案把同一個 Hermes Agent 接進團隊原本就在使用的 Slack。成員不需要各自建立一套 Agent，只要在頻道提出需求，就能共用相同的能力與工具；管理者則從同一個 Gateway 集中調整存取規則、模型與服務狀態。'],
     questions: ['每位成員各自安裝與設定工具','模型、權限與憑證分散管理','Agent 更新時需要逐一處理','不同任務的對話容易混在一起','管理者難以掌握實際使用狀態','團隊無法共用同一套 Agent 能力'],
@@ -139,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'social-api-publishing', number: '07', title: '品牌社群 API 自動發布與品質控制系統', shortTitle: '社群 API 發布',
-    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Operations / Meta API / Human Approval / Read-back', date: '2026.08', featured: true, cover: 'social-api.webp',
+    status: 'VERIFIED', category: 'SELECTED PROJECT', subtitle: 'Content Operations / Meta API / Human Approval / Read-back', date: '2026.08', featured: true, cover: 'projects/social-api-publishing.webp',
     summary: '將社群內容從素材產生、尺寸檢查、文案整理、人工確認，到 Instagram／Threads API 發布與公開結果驗證串成完整流程。',
     background: ['AI 可以快速生成圖片與文案，但「素材產生完成」並不等於「社群貼文發布完成」。','實際發布仍可能發生比例、排序、文案、API 或重複發布問題，因此流程必須包含發布前品質檢查、人工確認，以及發布後的結果驗證。'],
     questions: ['圖片比例錯誤','輪播順序錯誤','文案版本錯誤','API 呼叫失敗','重複發布','系統顯示成功但公開頁面不存在'],
@@ -156,7 +156,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'agent-kanban-orchestration', number: 'LAB', title: '多 Agent 任務編排與交付看板', shortTitle: 'Agent Kanban',
-    status: 'CANDIDATE', category: 'SYSTEMS LAB', subtitle: 'Agent Orchestration / Kanban / Gemini / QA', date: '開發驗證中', featured: false, cover: 'agent-kanban.webp',
+    status: 'CANDIDATE', category: 'SYSTEMS LAB', subtitle: 'Agent Orchestration / Kanban / Gemini / QA', date: '開發驗證中', featured: false, cover: 'projects/multi-agent-kanban.webp',
     summary: '以開源 Claw-Kanban 為基礎，整合 Gemini-first 執行、獨立 Review、任務狀態、返修流程與失敗紀錄。',
     background: ['在多 Agent 工作流程中，一個 Agent 回傳 Success 或 Process Exit 0，只能代表程式執行結束，並不能證明成果符合需求。','因此需要把需求、執行、Review、發現問題、返修、驗收與 Done 變成可以追蹤的工作狀態。'],
     roleIntro: '負責：',

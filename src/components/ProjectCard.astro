@@ -7,7 +7,7 @@ const statusClass = project.status.toLowerCase().replaceAll(' ', '-');
 ---
 <article class:list={["project-card", compact && "is-compact"]} data-reveal>
   <a class="project-cover" href={`${base}work/${project.slug}/`} aria-label={`查看 ${project.title}`}>
-    <img src={`${base}covers/${project.cover}`} alt={`${project.title}流程圖封面`} loading="eager" decoding="async" />
+    <img src={`${base}${project.cover}`} alt={`${project.title}專案代表圖`} loading="eager" decoding="async" />
     <span class={`status-pill ${statusClass}`}>{project.status}</span>
   </a>
   <div class="project-copy">
