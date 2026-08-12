@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Profile與經歷｜江祐誠" description="我的位置，在需求、AI、系統與交付之間。">
 <section class="about-hero section-wrap">
   <div data-reveal><p class="eyebrow">PROFILE</p><h1>我的位置，在需求、AI、系統與交付之間</h1></div>
+  <figure class="profile-photo" data-reveal><img src={`${base}profile/jiang-youcheng.webp`} alt="江祐誠個人照片" width="840" height="1278" /></figure>
   <div class="about-summary" data-reveal><p>我不是以單一模型、單一程式語言或單一 SaaS 工具定義自己的工作。</p><p>我的核心能力是理解一個實際工作情境，找出人正在做什麼、哪些工作可以交給 AI、哪些地方需要系統處理、哪些決定應保留給人、資料如何流動、異常時怎麼處理，以及最終成果如何被驗收，再將這些需求轉換成可執行的 AI Workflow。</p><p>過去的現場營運經驗也讓我在規劃系統時，不只考慮「功能做不做得到」，也會同時考慮一般使用者能不能操作、工作是否真的會這樣發生、例外時由誰接手，以及下一個人能不能理解並繼續使用。</p></div>
 </section>
 
